@@ -1,0 +1,16 @@
+# Core -- that's all you need to run the scanner.
+# Plain uvicorn, not uvicorn[standard]: the scanner serves no websockets, and
+# [standard] adds three compiled packages (httptools, watchfiles, websockets)
+# that are each one more thing to fail on a fresh Windows install.
+# PyYAML >= 6.0.3: 6.0.2 has no Windows wheel for Python 3.14.
+fastapi==0.115.6
+uvicorn==0.32.1
+PyYAML>=6.0.3
+requests==2.32.3
+python-dateutil==2.9.0.post0
+websocket-client==1.8.0
+
+# Optional broker SDKs. The scanner talks to Kite/Dhan over plain REST,
+# so these are only needed if you prefer the official clients / websockets.
+# kiteconnect==5.0.1
+# dhanhq==2.0.2

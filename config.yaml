@@ -1,0 +1,33 @@
+# ---------------------------------------------------------------------------
+# F&O Scanner -- machine config. Never sent to the browser.
+#
+# Put real credentials in config.local.yaml (git-ignored) or environment
+# variables instead of editing this file:
+#   KITE_API_KEY  KITE_API_SECRET  KITE_ACCESS_TOKEN
+#   DHAN_CLIENT_ID  DHAN_ACCESS_TOKEN
+# ---------------------------------------------------------------------------
+
+kite:
+  api_key: ""
+  api_secret: ""
+  # Leave blank. The scanner mints this for you via /kite/login and stores it.
+  # Kite tokens expire around 6 AM daily -- click "Re-login" in the top bar.
+  # See KITE_SETUP.md.
+  access_token: ""
+  # Set false if the account has no Historical Data add-on; the scanner will
+  # then say so instead of failing every symbol silently.
+  historical_enabled: true
+
+dhan:
+  client_id: ""
+  access_token: ""
+
+# Expiry weekday for the monthly contract, 0=Mon .. 4=Fri.
+# NSE equity derivatives: Tuesday (1).  BSE: Thursday (3).
+# Only used as a fallback -- when a broker is connected the real expiry dates
+# come from the instrument master.
+expiry_weekday: 1
+
+# NSE trading holidays. Leave empty to use the bundled list in
+# backend/core/expiry.py. Update once a year.
+holidays: []
